@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD de Pessoas</title>
+  <meta name="description" content="Sistema de cadastro, listagem, edição e exclusão de pessoas com Node.js e MongoDB.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>📋 Cadastro de Pessoas</h1>
+    <!-- ========== FORMULÁRIO DE CADASTRO/ED  IÇÃO ========== -->
+    <div class="form-box">
+      <input type="hidden" id="id">
+
+      <input type="text"  id="nome"     placeholder="Nome *" required>
+      <input type="email" id="email"    placeholder="E-mail *" required>
+      <input type="tel"   id="telefone" placeholder="Telefone (opcional)">
+
+      <div class="btn-group">
+        <button id="btn-salvar" onclick="salvar()">💾 Salvar</button>
+        <button id="btn-cancelar" onclick="limpar()" class="btn-cancelar" style="display:none;">✖ Cancelar</button>
+      </div>
+    </div>
+
+    <!-- ========== DESAFIO 2 — BUSCA POR NOME ========== -->
+    <div class="busca-box">
+      <h2>🔍 Buscar por Nome</h2>
+      <div class="busca-row">
+        <input type="text" id="busca" placeholder="Digite o nome para buscar...">
+        <button onclick="buscar()">Buscar</button>
+        <button onclick="limparBusca()" class="btn-limpar">Limpar</button>
+      </div>
+    </div>
+
+    <!-- ========== MENSAGENS DE ERRO ========== -->          
+    <p id="mensagem"></p>
+    <!-- ========== LISTA DE PESSOAS ========== -->
+    <h2>👥 Lista de Pessoas <span id="contador" class="contador"></span></h2>
+    <ul id="lista"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

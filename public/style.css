@@ -1,0 +1,306 @@
+/* ============================================================
+   RESET & VARIÁVEIS GLOBAIS
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+:root {
+  --primary:   #4e73df;
+  --primary-d: #2e59d9;
+  --success:   #1cc88a;
+  --warning:   #f6c23e;
+  --warning-d: #dda20a;
+  --danger:    #e74a3b;
+  --danger-d:  #c0392b;
+  --bg:        #f0f2f9;
+  --card:      #ffffff;
+  --text:      #333344;
+  --muted:     #6b7280;
+  --border:    #dde1ea;
+  --radius:    10px;
+  --shadow:    0 8px 30px rgba(78, 115, 223, 0.15);
+}
+
+/* ============================================================
+   BODY / LAYOUT
+   ============================================================ */
+body {
+  background: linear-gradient(135deg, #4e73df 0%, #1cc88a 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+}
+
+.container {
+  background: var(--card);
+  width: 100%;
+  max-width: 640px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ============================================================
+   TÍTULOS
+   ============================================================ */
+h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+/* ============================================================
+   FORMULÁRIO
+   ============================================================ */
+.form-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f8f9fc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: #fff;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.15);
+}
+
+/* Mensagem de erro de validação */
+.msg-erro {
+  background: #fde8e8;
+  border: 1px solid #f5c2c7;
+  color: var(--danger);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* Grupo de botões do formulário */
+.btn-group {
+  display: flex;
+  gap: 10px;
+}
+
+/* ============================================================
+   BOTÕES — estilo base
+   ============================================================ */
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.1s, box-shadow 0.25s;
+  background: var(--primary);
+  color: #fff;
+}
+
+button:hover {
+  background: var(--primary-d);
+  box-shadow: 0 4px 12px rgba(78, 115, 223, 0.35);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Botão cancelar */
+.btn-cancelar {
+  background: var(--muted);
+}
+.btn-cancelar:hover {
+  background: #4b5563;
+}
+
+/* Botão limpar busca */
+.btn-limpar {
+  background: #e5e7eb;
+  color: var(--text);
+}
+.btn-limpar:hover {
+  background: #d1d5db;
+  box-shadow: none;
+}
+
+/* ============================================================
+   BUSCA
+   ============================================================ */
+.busca-box {
+  background: #f8f9fc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+
+.busca-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.busca-row input {
+  flex: 1;
+  margin: 0;
+}
+
+/* ============================================================
+   CONTADOR
+   ============================================================ */
+.contador {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ============================================================
+   LISTA
+   ============================================================ */
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+li {
+  background: #f8f9fc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  animation: fadeIn 0.3s ease;
+  transition: box-shadow 0.2s;
+}
+
+li:hover {
+  box-shadow: 0 4px 16px rgba(78, 115, 223, 0.12);
+}
+
+li.vazio {
+  justify-content: center;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Informações da pessoa */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.info strong {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.info span {
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.info .data {
+  color: #9ca3af;
+  font-size: 0.78rem;
+}
+
+/* Ações na lista */
+.acoes {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-editar {
+  background: var(--warning);
+  color: #333;
+  font-size: 0.8rem;
+  padding: 6px 12px;
+}
+.btn-editar:hover {
+  background: var(--warning-d);
+  box-shadow: none;
+}
+
+.btn-excluir {
+  background: var(--danger);
+  font-size: 0.8rem;
+  padding: 6px 12px;
+}
+.btn-excluir:hover {
+  background: var(--danger-d);
+  box-shadow: none;
+}
+
+/* ============================================================
+   ANIMAÇÃO
+   ============================================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   RESPONSIVO
+   ============================================================ */
+@media (max-width: 500px) {
+  .container {
+    padding: 24px 16px;
+  }
+
+  li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .busca-row {
+    flex-wrap: wrap;
+  }
+
+  .btn-group {
+    flex-direction: column;
+  }
+}
